@@ -1,16 +1,40 @@
-# YOLO data configuration for the Traffic Dataset.
-path: Traffic Dataset
-train: images/train
-val: images/val
-test: images/test
+# ============================================================================
+# YOLO DATASET CONFIGURATION
+# ============================================================================
+# This file tells YOLO where to find training data and what classes to detect
+# Used during training with: yolo train data=data.yaml model=yolov8n.pt
 
-# Replace placeholder names with actual class labels once known.
+# Dataset root directory (relative to this file or absolute path)
+path: Traffic Dataset
+
+# Subdirectories for each split (relative to 'path')
+train: images/train # Training images - used to learn patterns
+val: images/val # Validation images - used during training to check progress
+test: images/test # Test images - final evaluation after training
+
+# ============================================================================
+# CLASS DEFINITIONS
+# ============================================================================
+# Number of classes (must match number of entries in 'names')
 nc: 7
+
+# Class ID to name mapping
+# IDs must be sequential starting from 0
+# These are placeholder names - replace with actual traffic object classes
+# Examples: Car, Truck, Bus, Motorcycle, Bicycle, Pedestrian, Traffic Light
 names:
-  0: class_0
-  1: class_1
-  2: class_2
-  3: class_3
-  4: class_4
-  5: class_5
-  6: class_6
+  0: class_0 # Replace with actual class name (e.g., Car)
+  1: class_1 # Replace with actual class name (e.g., Truck)
+  2: class_2 # Replace with actual class name (e.g., Bus)
+  3: class_3 # Replace with actual class name (e.g., Motorcycle)
+  4: class_4 # Replace with actual class name (e.g., Bicycle)
+  5: class_5 # Replace with actual class name (e.g., Pedestrian)
+  6: class_6 # Replace with actual class name (e.g., Traffic Light)
+
+# ============================================================================
+# NOTES
+# ============================================================================
+# - Labels must be in YOLO format: <class_id> <x_center> <y_center> <width> <height>
+# - All coordinates normalized to 0-1
+# - Label files (.txt) must have same name as image files
+# - Example: image train/img001.jpg -> label train/img001.txt
